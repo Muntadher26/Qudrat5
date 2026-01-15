@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوظائف - قدرات</title>
+    
+    <!-- روابط CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- وصف الصفحة -->
+    <meta name="description" content="تصفح أحدث الوظائف الشاغرة في العراق عبر منصة قدرات">
+    <meta name="keywords" content="وظائف, عمل, فرص, توظيف, العراق">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+    <div class="container header-inner">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fas fa-handshake"></i>
+                <div class="logo-content">
+                    <h1>قدرات</h1>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="companies.html" class="">
+                    <i class="fas fa-building"></i>
+                    <span>الشركات</span>
+                </a>
+                <a href="candidates.html" class="">
+                    <i class="fas fa-users"></i>
+                    <span>المرشحين</span>
+                </a>
+                <a href="jobs.html" class="active">
+                    <i class="fas fa-briefcase"></i>
+                    <span>الوظائف</span>
+                </a>
+                    <a href="admin.html">
+                        <i class="fas fa-chevron-left"></i>
+                        لوحة الإدارة
+                    </a>
+            </div>
+
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showRegisterModal('candidate')">
+                    <i class="fas fa-user"></i>
+                    <span>تسجيل كمرشح</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegisterModal('company')">
+                    <i class="fas fa-building"></i>
+                    <span>تسجيل كشركة</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- زر قائمة الجوال -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="فتح القائمة">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- قائمة الجوال -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-handshake"></i>
+                <div class="logo-content">
+                    <h1>قدرات</h1>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+            </a>
+            <button class="close-menu" id="closeMenu" aria-label="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-nav-links">
+            <a href="index.html" class="">
+                <i class="fas fa-home"></i><span>الرئيسية</span>
+            </a>
+            <a href="companies.html" class="">
+                <i class="fas fa-building"></i><span>الشركات</span>
+            </a>
+            <a href="candidates.html" class="">
+                <i class="fas fa-users"></i><span>المرشحين</span>
+            </a>
+            <a href="jobs.html" class="active">
+                <i class="fas fa-briefcase"></i><span>الوظائف</span>
+            </a>
+        </div>
+
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline btn-block" onclick="showRegisterModal('candidate')">
+                <i class="fas fa-user"></i><span>تسجيل كمرشح</span>
+            </button>
+            <button class="btn btn-primary btn-block" onclick="showRegisterModal('company')">
+                <i class="fas fa-building"></i><span>تسجيل كشركة</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+    <!-- محتوى الوظائف -->
+    
+<main class="container" style="margin-top: 140px; padding: 60px 0;">
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-briefcase"></i>
+                الوظائف الشاغرة
+            </h1>
+            <p class="subtitle">تصفح أحدث الوظائف في العراق وقدّم مباشرة عبر منصة قدرات</p>
+        </div>
+
+        <!-- فلترة الوظائف -->
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="jobSearch" placeholder="ابحث بالعنوان أو الشركة أو المهارات...">
+                <button class="btn btn-primary" onclick="searchJobs()">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+                <button class="btn btn-outline" onclick="showPostJobModal()">
+                    <i class="fas fa-plus"></i>
+                    نشر وظيفة
+                </button>
+            </div>
+
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px;">
+                <select id="cityFilter" class="form-input" style="max-width: 220px;">
+                    <option value="all">كل المدن</option>
+                    <option value="بغداد">بغداد</option>
+                    <option value="البصرة">البصرة</option>
+                    <option value="أربيل">أربيل</option>
+                    <option value="النجف">النجف</option>
+                    <option value="كربلاء">كربلاء</option>
+                    <option value="الموصل">الموصل</option>
+                </select>
+                <select id="seniorityFilter" class="form-input" style="max-width: 220px;">
+                    <option value="all">كل المستويات</option>
+                    <option value="مبتدئ">مبتدئ</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="متقدم">متقدم</option>
+                </select>
+            </div>
+
+            <div class="filter-tags" style="margin-top: 18px;">
+                <span class="filter-tag active" data-jobtype="all">الكل</span>
+                <span class="filter-tag" data-jobtype="دوام كامل">دوام كامل</span>
+                <span class="filter-tag" data-jobtype="دوام جزئي">دوام جزئي</span>
+                <span class="filter-tag" data-jobtype="عن بُعد">عن بُعد</span>
+                <span class="filter-tag" data-jobtype="عقد">عقد</span>
+            </div>
+
+            <div style="text-align:center;margin-top:12px;color:#6b7280;font-size:14px;">
+                ملاحظة: الوظائف الجديدة تُنشر بعد موافقة الإدارة
+            </div>
+        </div>
+
+        <!-- قائمة الوظائف -->
+        <div class="companies-grid" id="jobsList"></div>
+</main>
+
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>
+                        <i class="fas fa-handshake"></i>
+                        قدرات
+                    </h3>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+                
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الرئيسية
+                    </a>
+                    <a href="companies.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الشركات
+                    </a>
+                    <a href="candidates.html">
+                        <i class="fas fa-chevron-left"></i>
+                        المرشحين
+                    </a>
+                    <a href="jobs.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الوظائف
+                    </a>
+                </div>
+                
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        0770 123 4567
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        info@wathafni.iq
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        الأحد - الخميس: 9ص - 5م
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© <span id="currentYear">2024</span> قدرات - المنصة الذكية للتوظيف العراقي</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة التسجيل -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <i class="fas fa-user-plus"></i>
+                انضم إلينا
+            </h3>
+            
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="switchTab('candidate')">
+                    <i class="fas fa-user"></i>
+                    باحث عن عمل
+                </button>
+                <button class="tab-btn" onclick="switchTab('company')">
+                    <i class="fas fa-building"></i>
+                    مسؤول توظيف
+                </button>
+            </div>
+            
+            <div id="candidateForm" class="form">
+                <input type="text" id="candidateName" placeholder="الاسم الكامل">
+                <input type="email" id="candidateEmail" placeholder="البريد الإلكتروني">
+                <input type="password" id="candidatePassword" placeholder="كلمة المرور">
+                <button class="btn btn-primary" onclick="registerUser('candidate')">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </button>
+            </div>
+            
+            <div id="companyForm" class="form" style="display: none;">
+                <input type="text" id="companyName" placeholder="اسم الشركة">
+                <input type="email" id="companyEmail" placeholder="البريد المؤسسي">
+                <input type="password" id="companyPassword" placeholder="كلمة مرور الشركة">
+                <button class="btn btn-primary" onclick="registerUser('company')">
+                    <i class="fas fa-building"></i>
+                    طلب حساب
+                </button>
+            </div>
+            
+            <button class="btn btn-outline" onclick="closeModal()" style="margin-top: 20px;">
+                <i class="fas fa-times"></i>
+                إلغاء
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة التقديم على وظيفة -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <i class="fas fa-paper-plane"></i>
+                التقديم على الوظيفة
+            </h3>
+
+            <form id="applyForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="applyName" class="form-input" placeholder="اكتب اسمك" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="applyEmail" class="form-input" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="applyPhone" class="form-input" placeholder="07xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>نبذة قصيرة (اختياري)</label>
+                    <textarea id="applyNote" class="form-input" rows="3" placeholder="لماذا أنت مناسب لهذه الوظيفة؟"></textarea>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:18px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        <i class="fas fa-check"></i>
+                        إرسال الطلب
+                    </button>
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeApplyModal()">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+
+            <div style="margin-top:12px;color:#6b7280;font-size:13px;">
+                سيتم حفظ طلبك داخل المنصة ويمكنك بدء الدردشة بعد إرسال الطلب.
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نشر وظيفة (للشركات) -->
+    <div id="postJobModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <i class="fas fa-plus"></i>
+                نشر وظيفة جديدة
+            </h3>
+
+            <form id="postJobForm">
+                <div class="form-group">
+                    <label>اسم الشركة</label>
+                    <input type="text" id="postCompanyName" class="form-input" placeholder="مثال: تكنو سوفت العراق" required>
+                </div>
+                <div class="form-group">
+                    <label>بريد الشركة</label>
+                    <input type="email" id="postCompanyEmail" class="form-input" placeholder="hr@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>عنوان الوظيفة</label>
+                    <input type="text" id="postJobTitle" class="form-input" placeholder="مثال: محاسب / مطور واجهات" required>
+                </div>
+                <div class="form-group">
+                    <label>المدينة</label>
+                    <select id="postJobCity" class="form-input" required>
+                        <option value="بغداد">بغداد</option>
+                        <option value="البصرة">البصرة</option>
+                        <option value="أربيل">أربيل</option>
+                        <option value="النجف">النجف</option>
+                        <option value="كربلاء">كربلاء</option>
+                        <option value="الموصل">الموصل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نوع الدوام</label>
+                    <select id="postJobType" class="form-input" required>
+                        <option value="دوام كامل">دوام كامل</option>
+                        <option value="دوام جزئي">دوام جزئي</option>
+                        <option value="عن بُعد">عن بُعد</option>
+                        <option value="عقد">عقد</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المستوى</label>
+                    <select id="postJobSeniority" class="form-input" required>
+                        <option value="مبتدئ">مبتدئ</option>
+                        <option value="متوسط">متوسط</option>
+                        <option value="متقدم">متقدم</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>وصف مختصر</label>
+                    <textarea id="postJobDesc" class="form-input" rows="4" placeholder="اكتب وصفاً واضحاً للوظيفة والمتطلبات..." required></textarea>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:18px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال للمراجعة
+                    </button>
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="closePostJobModal()">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+
+            <div style="margin-top:12px;color:#6b7280;font-size:13px;">
+                سيتم تحويل الوظيفة إلى حالة "بانتظار المراجعة" ولن تظهر للعامة إلا بعد موافقة الإدارة.
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الدردشة -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content">
+            <h3 style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span><i class="fas fa-comments"></i> الدردشة</span>
+                <button class="btn btn-outline" style="padding:8px 14px;" onclick="closeChatModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </h3>
+
+            <div id="chatMeta" style="color:#6b7280;font-size:13px;margin-bottom:10px;"></div>
+
+            <div id="chatMessages" style="height:320px;overflow:auto;border:1px solid #e5e7eb;border-radius:14px;padding:14px;background:#fff;"></div>
+
+            <form id="chatForm" style="display:flex;gap:10px;margin-top:12px;">
+                <input type="text" id="chatInput" class="form-input" placeholder="اكتب رسالة..." style="flex:1;" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+<script src="main.js"></script>
+    
+    <script>
+        // تحديث السنة الحالية
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

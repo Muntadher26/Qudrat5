@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرشحين - قدرات</title>
+    
+    <!-- روابط CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- وصف الصفحة -->
+    <meta name="description" content="تصفح المواهب العراقية المتاحة للتوظيف في منصة قدرات">
+    <meta name="keywords" content="مرشحين, مواهب, كفاءات, توظيف, العراق">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+    <div class="container header-inner">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fas fa-handshake"></i>
+                <div class="logo-content">
+                    <h1>قدرات</h1>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="companies.html" class="">
+                    <i class="fas fa-building"></i>
+                    <span>الشركات</span>
+                </a>
+                <a href="candidates.html" class="active">
+                    <i class="fas fa-users"></i>
+                    <span>المرشحين</span>
+                </a>
+                <a href="jobs.html" class="">
+                    <i class="fas fa-briefcase"></i>
+                    <span>الوظائف</span>
+                </a>
+                    <a href="admin.html">
+                        <i class="fas fa-chevron-left"></i>
+                        لوحة الإدارة
+                    </a>
+            </div>
+
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showRegisterModal('candidate')">
+                    <i class="fas fa-user"></i>
+                    <span>تسجيل كمرشح</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegisterModal('company')">
+                    <i class="fas fa-building"></i>
+                    <span>تسجيل كشركة</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- زر قائمة الجوال -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="فتح القائمة">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- قائمة الجوال -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-handshake"></i>
+                <div class="logo-content">
+                    <h1>قدرات</h1>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+            </a>
+            <button class="close-menu" id="closeMenu" aria-label="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-nav-links">
+            <a href="index.html" class="">
+                <i class="fas fa-home"></i><span>الرئيسية</span>
+            </a>
+            <a href="companies.html" class="">
+                <i class="fas fa-building"></i><span>الشركات</span>
+            </a>
+            <a href="candidates.html" class="active">
+                <i class="fas fa-users"></i><span>المرشحين</span>
+            </a>
+            <a href="jobs.html" class="">
+                <i class="fas fa-briefcase"></i><span>الوظائف</span>
+            </a>
+        </div>
+
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline btn-block" onclick="showRegisterModal('candidate')">
+                <i class="fas fa-user"></i><span>تسجيل كمرشح</span>
+            </button>
+            <button class="btn btn-primary btn-block" onclick="showRegisterModal('company')">
+                <i class="fas fa-building"></i><span>تسجيل كشركة</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+    <!-- محتوى المرشحين -->
+    <main class="container" style="margin-top: 140px; padding: 60px 0;">
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-users"></i>
+                المواهب العراقية
+            </h1>
+            <p class="subtitle">قريباً... قسم المرشحين قيد التطوير</p>
+        </div>
+        
+        <div style="text-align: center; max-width: 600px; margin: 80px auto;">
+            <div style="font-size: 80px; color: #3b82f6; margin-bottom: 30px;">
+                <i class="fas fa-tools"></i>
+            </div>
+            
+            <h2 style="color: #1e3a8a; margin-bottom: 20px;">قيد الإنشاء</h2>
+            <p style="color: #6b7280; font-size: 18px; line-height: 1.8; margin-bottom: 40px;">
+                نحن نعمل حالياً على تطوير قسم المرشحين ليقدم تجربة فريدة للشركات
+                للبحث عن أفضل المواهب العراقية. سيتم إطلاقه قريباً بمميزات متطورة.
+            </p>
+            
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-home"></i>
+                    العودة للرئيسية
+                </a>
+                <button class="btn btn-outline" onclick="showRegisterModal('candidate')">
+                    <i class="fas fa-user"></i>
+                    سجل كمرشح
+                </button>
+            </div>
+        </div>
+        
+        <!-- معلومات عن القسم القادم -->
+        <div style="background: #f8fafc; border-radius: var(--radius); padding: 40px; margin: 60px 0;">
+            <h3 style="color: #1e3a8a; text-align: center; margin-bottom: 30px;">
+                <i class="fas fa-rocket"></i>
+                مميزات قسم المرشحين القادمة
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 style="color: #1e40af; margin-bottom: 10px;">بحث متقدم</h4>
+                    <p style="color: #6b7280;">ابحث عن المواهب بمهارات وخبرات محددة</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; color: #10b981; margin-bottom: 15px;">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h4 style="color: #1e40af; margin-bottom: 10px;">تصفية ذكية</h4>
+                    <p style="color: #6b7280;">فلترة المرشحين حسب التخصص والخبرة</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; color: #f59e0b; margin-bottom: 15px;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4 style="color: #1e40af; margin-bottom: 10px;">عرض السيرة الذاتية</h4>
+                    <p style="color: #6b7280;">اطلع على سير المرشحين الذاتية بشكل مفصل</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>
+                        <i class="fas fa-handshake"></i>
+                        قدرات
+                    </h3>
+                    <p>المنصة الذكية للتوظيف العراقي</p>
+                </div>
+                
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الرئيسية
+                    </a>
+                    <a href="companies.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الشركات
+                    </a>
+                    <a href="candidates.html">
+                        <i class="fas fa-chevron-left"></i>
+                        المرشحين
+                    </a>
+                    <a href="jobs.html">
+                        <i class="fas fa-chevron-left"></i>
+                        الوظائف
+                    </a>
+                </div>
+                
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        0770 123 4567
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        info@wathafni.iq
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        الأحد - الخميس: 9ص - 5م
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© <span id="currentYear">2024</span> قدرات - المنصة الذكية للتوظيف العراقي</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة التسجيل -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <i class="fas fa-user-plus"></i>
+                انضم إلينا
+            </h3>
+            
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="switchTab('candidate')">
+                    <i class="fas fa-user"></i>
+                    باحث عن عمل
+                </button>
+                <button class="tab-btn" onclick="switchTab('company')">
+                    <i class="fas fa-building"></i>
+                    مسؤول توظيف
+                </button>
+            </div>
+            
+            <div id="candidateForm" class="form">
+                <input type="text" id="candidateName" placeholder="الاسم الكامل">
+                <input type="email" id="candidateEmail" placeholder="البريد الإلكتروني">
+                <input type="password" id="candidatePassword" placeholder="كلمة المرور">
+                <button class="btn btn-primary" onclick="registerUser('candidate')">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </button>
+            </div>
+            
+            <div id="companyForm" class="form" style="display: none;">
+                <input type="text" id="companyName" placeholder="اسم الشركة">
+                <input type="email" id="companyEmail" placeholder="البريد المؤسسي">
+                <input type="password" id="companyPassword" placeholder="كلمة مرور الشركة">
+                <button class="btn btn-primary" onclick="registerUser('company')">
+                    <i class="fas fa-building"></i>
+                    طلب حساب
+                </button>
+            </div>
+            
+            <button class="btn btn-outline" onclick="closeModal()" style="margin-top: 20px;">
+                <i class="fas fa-times"></i>
+                إلغاء
+            </button>
+        </div>
+    </div>
+<script src="main.js"></script>
+    
+    <script>
+        // تحديث السنة الحالية
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
